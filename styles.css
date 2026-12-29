@@ -1,0 +1,224 @@
+/* ============================================================
+   宋昌泽 · 在线简历（1:1 复刻 PDF 版式：单栏、蓝色章节线、楷体日期）
+   ============================================================ */
+
+:root {
+  --main: #003366;      /* 与 LaTeX 中 darkblue RGB(0,51,102) 一致 */
+  --ink: #1a1a1a;
+  --muted: #6a7383;
+  --bg: #eef1f5;
+  --line: #d8dee8;
+  --card: #ffffff;
+  --chip: #eef3f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e131b; --line: #26303f; --muted: #9aa7b8; --card: #fff; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+a { color: var(--main); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- A4 纸面（屏幕） ---------- */
+.cv-page {
+  width: 210mm; min-height: 297mm;
+  margin: 26px auto 12px; padding: 10mm 15mm;
+  background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 4px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+  font-size: 15px; line-height: 1.6;
+}
+
+/* ---------- 页眉 ---------- */
+.cv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.cv-name { margin: 0 0 10px; font-size: 26px; font-weight: 700; color: var(--main); letter-spacing: 3px; }
+.cv-contacts { display: grid; gap: 3px; font-size: 13.5px; }
+.c-row { display: flex; }
+.c-lbl { flex: 0 0 5.5em; text-align: center; }
+.cv-photo { flex: 0 0 auto; width: 120px; height: auto; }
+
+/* ---------- 章节（蓝色标题 + 横线，复刻 \cvsection） ---------- */
+.cv-sec { margin-top: 20px; }
+.cv-sec h2 {
+  margin: 0 0 10px; padding-bottom: 4px;
+  font-size: 19px; font-weight: 700; color: var(--main); letter-spacing: 1px;
+  border-bottom: 1.5px solid var(--main);
+}
+
+/* ---------- 事件块 ---------- */
+.cv-ev { margin-bottom: 10px; }
+.cv-ev:last-child { margin-bottom: 0; }
+
+/* 事件标题行：• 机构(粗体) … 角色(居中) … 日期(右，楷体) */
+.cv-row { display: flex; align-items: baseline; gap: 8px; }
+.cv-row .org {
+  flex: 0 0 42%; font-weight: 700; position: relative; padding-left: 1.1em;
+}
+.cv-row .org::before {
+  content: "•"; position: absolute; left: 0.1em; top: 0.1em;
+  font-size: 0.78em;
+}
+.cv-row .mid { flex: 0 0 34%; text-align: center; font-size: 0.95em; }
+.cv-row .date {
+  flex: 1; text-align: right; white-space: nowrap;
+  font-family: "KaiTi", "STKaiti", "KaiTi", serif;
+}
+/* 无中间列的两栏行（自驱实践 · 纯标题 + 日期） */
+.cv-row2 .org { flex: 1; }
+.cv-row2 .date { flex: 0 0 auto; padding-right: 0; }
+
+/* 子条目（LaTeX itemize：label = "–"，悬挂缩进） */
+.cv-ev ul { margin: 3px 0 0; padding: 0 0 0 2em; list-style: none; }
+.cv-ev li { position: relative; padding-left: 1.25em; margin: 2px 0; }
+.cv-ev li::before { content: "–"; position: absolute; left: 0; }
+
+/* ---------- 教育背景行 ---------- */
+.cv-edu { display: flex; align-items: baseline; gap: 0; position: relative; padding-left: 1.1em; margin-bottom: 6px; }
+.cv-edu::before { content: "•"; position: absolute; left: 0.1em; top: 0.08em; font-size: 0.78em; }
+.cv-edu .g { flex: 0 0 auto; }
+.cv-edu .g6 { width: 3.6em; }
+.cv-edu .g33 { width: 2em; }
+.cv-edu .ka { margin-left: auto; font-family: "KaiTi", "STKaiti", serif; }
+
+/* 荣誉奖项段（悬挂缩进） */
+.cv-award { position: relative; padding-left: 1.1em; margin: 4px 0 0; }
+.cv-award::before { content: "•"; position: absolute; left: 0.1em; top: 0.08em; font-size: 0.78em; }
+
+/* ---------- 个人技能 ---------- */
+.cv-skill { margin: 0; padding: 0; list-style: none; }
+.cv-skill li { position: relative; padding-left: 1.4em; margin: 6px 0; }
+.cv-skill li::before {
+  content: "•"; position: absolute; left: 0.15em; top: 0.06em; font-size: 0.78em;
+}
+
+/* ---------- 页脚：打印 (PDF) + 更新时间（与 newfuture.cc/CV 一致：文字链接、无按钮） ---------- */
+.cv-foot {
+  width: 210mm; max-width: calc(100% - 20px);
+  margin: 0 auto 40px; padding: 10px 0 0;
+  display: flex; justify-content: center; align-items: center; gap: 12px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted); font-size: 13px; font-weight: 300;
+}
+.cv-foot .sep { color: var(--line); font-size: 1.1em; }
+.cv-foot .foot-link { color: var(--main); text-decoration: underline; }
+.cv-foot .foot-link:hover { color: var(--ink); }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 760px) {
+  .cv-page { width: auto; margin: 10px 8px; padding: 20px 16px; font-size: 14px; }
+  .cv-head { flex-direction: column-reverse; align-items: center; text-align: center; }
+  .cv-contacts { justify-items: center; }
+  .cv-row { flex-wrap: wrap; row-gap: 2px; }
+  .cv-row .org { flex: 1 1 100%; }
+  .cv-row .mid { flex: 0 0 auto; order: 1; }
+  .cv-row .date { flex: 0 0 auto; order: 2; margin-left: auto; }
+  .cv-row2 .org { flex: 1 1 auto; }
+  .cv-edu { flex-wrap: wrap; gap: 6px; }
+  .cv-edu .g6, .cv-edu .g33 { width: auto; }
+  .cv-edu .ka { margin-left: 0; }
+  .cv-foot { flex-wrap: wrap; }
+}
+
+/* ---------- 打印 / 导出 PDF（视觉风格同 newfuture.cc/CV：衬线体、章节左栏标题、灰底 detail） ---------- */
+@page { size: auto; margin: 6mm 5mm 3mm; }
+@media print {
+  html, body { background: #fff; border: 0; padding: 0; }
+  /* newfuture 同款字体：西文衬线 + 中文宋体 */
+  .cv-page, .cv-page * {
+    font-family: Palatino, "Palatino Linotype", Georgia, "NSimSun", "SimSun", serif;
+  }
+  .cv-page {
+    width: auto; min-height: 0; margin: 0; padding: 0;
+    border: 0; border-radius: 0; box-shadow: none;
+    background: #fff; color: #111;
+    font-size: 12px; line-height: 1.5;
+  }
+  .cv-head, main { width: 90%; margin-left: auto; margin-right: auto; }
+  a { color: #111; text-decoration: underline; }
+
+  /* 页眉：space-around 三组 — 姓名（左）/ 照片（中）/ 联系方式（右纵列） */
+  .cv-head {
+    align-items: center; justify-content: space-around;
+    padding: 2em 0 0.8em; border-bottom: 0.3em solid #8bf;
+    break-inside: avoid;
+  }
+  .cv-name { margin: 0; font-size: 3em; font-weight: 900; color: #000; text-align: center; letter-spacing: 2px; }
+  .cv-photo { width: 8.5em; height: 6.8em; border-radius: 2px; }
+  .cv-contacts { display: block; text-align: left; font-size: 0.95em; }
+  .c-row { display: block; line-height: 2em; }
+  .c-lbl { display: none; }
+
+  /* 章节：左栏蓝色标题（右对齐、无下划线）/ 右栏内容 */
+  .cv-sec {
+    display: grid; grid-template-columns: 15% 83%; column-gap: 2%;
+    margin: 3px auto 0; padding: 3px 0;
+  }
+  .cv-sec + .cv-sec { border-top: 0.1em solid #bbb; }
+  .cv-sec h2 {
+    margin: 0; padding: 0 1% 0 0;
+    text-align: right; font-size: 1.65em; font-weight: 900;
+    color: #6ae; letter-spacing: 0; border-bottom: 0;
+    break-after: avoid;
+  }
+
+  /* 事件块（newfuture .head/.info）：机构加粗 / 角色 tag chip / 日期斜体右对齐 */
+  .cv-ev { margin-bottom: 6px; break-inside: avoid; }
+  .cv-row { gap: 0.5em; }
+  .cv-row .org { flex: 0 0 auto; font-weight: 700; font-size: 1.1em; padding-left: 0; }
+  .cv-row .org::before { display: none; }
+  .cv-row2 .org { flex: 0 0 auto; }
+  .cv-row .mid {
+    flex: 0 0 auto; text-align: left; font-size: 1em;
+    border: 1px solid rgba(180, 180, 180, 0.15); border-radius: 4px;
+    padding: 0.1em 0.3em; background: rgba(249, 249, 252, 0.5);
+  }
+  .cv-row .date, .cv-row2 .date {
+    flex: 0 0 auto; margin-left: auto; font-style: italic; color: #222;
+  }
+
+  /* 子条目：newfuture .detail 灰底 + 首行缩进 */
+  .cv-ev ul { margin: 0.3em 0 0; padding: 0; }
+  .cv-ev li {
+    position: static; margin: 0.5em 0; padding: 0;
+    text-indent: 1.2em; font-size: 1.05em; font-weight: 400; line-height: 1.4em;
+    background: rgba(236, 236, 236, 0.3);
+    break-inside: avoid;
+  }
+  .cv-ev li::before { display: none; }
+
+  /* 教育行 / 荣誉奖：机构加粗、程度斜体右对齐；奖项 detail 灰底 */
+  .cv-edu { padding-left: 0; margin-bottom: 3px; break-inside: avoid; }
+  .cv-edu::before { display: none; }
+  .cv-edu b { font-size: 1.1em; }
+  .cv-edu .ka { font-style: italic; color: #222; }
+  .cv-award {
+    padding-left: 0; text-indent: 1.2em; margin: 0.5em 0;
+    font-size: 1.05em; line-height: 1.4em; background: rgba(236, 236, 236, 0.3);
+    break-inside: avoid;
+  }
+  .cv-award::before { display: none; }
+
+  /* 技能：无项目符号 */
+  .cv-skill li { padding-left: 0; margin: 0.3em 0; break-inside: avoid; }
+  .cv-skill li::before { display: none; }
+  .cv-skill b { font-size: 1.1em; }
+
+  /* 页脚：页底细线，无 | 分隔，链接为可点击文字 */
+  .cv-foot {
+    width: auto; margin: 2.5px auto 0; padding: 5px 0 0;
+    border-top: 1px solid #999;
+    justify-content: center; align-items: center; gap: 0;
+    color: #999; font-size: 0.9em; font-weight: 300; line-height: 2em;
+    page-break-before: avoid; page-break-inside: avoid;
+  }
+  .cv-foot .sep { display: none; }
+  .cv-foot .foot-link { color: #999; text-decoration: underline; }
+  .cv-foot .foot-link, .cv-foot .upd { margin: 0 2em; }
+}
